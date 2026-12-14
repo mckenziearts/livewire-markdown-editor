@@ -37,6 +37,38 @@ it('gives every icon-only toolbar button an accessible name', function (): void 
         ->each->toContain('aria-label="');
 });
 
+it('documents in the README exactly the styling hooks the view renders', function (): void {
+    $html = Livewire\Livewire::test(MarkdownEditor::class)->html();
+    $readme = (string) file_get_contents(__DIR__.'/../../README.md');
+
+    preg_match_all('/\s(data-markdown-editor(?:-[a-z]+)*)[\s>]/', $html, $rendered);
+    preg_match_all('/^\| `(data-markdown-editor(?:-[a-z]+)*)`/m', $readme, $documented);
+
+    $rendered = array_values(array_unique($rendered[1]));
+    sort($rendered);
+    $documented = $documented[1];
+    sort($documented);
+
+    expect($documented)->toHaveCount(13)
+        ->and($rendered)->toBe($documented);
+});
+
+it('keeps the structural styling hooks when the toolbar and upload are disabled', function (string $hook): void {
+    $html = Livewire\Livewire::test(MarkdownEditor::class, ['showToolbar' => false, 'showUpload' => false])->html();
+
+    expect($html)->toMatch('/\s'.$hook.'[\s>]/');
+})->with([
+    'data-markdown-editor',
+    'data-markdown-editor-frame',
+    'data-markdown-editor-header',
+    'data-markdown-editor-tabs',
+    'data-markdown-editor-tab',
+    'data-markdown-editor-textarea',
+    'data-markdown-editor-preview',
+    'data-markdown-editor-footer',
+    'data-markdown-editor-help',
+]);
+
 it('rejects html file uploads', function (): void {
     Storage::fake('local');
 

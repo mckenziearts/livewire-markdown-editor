@@ -15,8 +15,8 @@ GitHub-style Markdown editor for Laravel with Livewire and Alpine.js. This modul
 
 ## Dependencies
 
-- Laravel 11+
-- Livewire 3.6+
+- Laravel 12.77+ or 13.46+
+- Livewire 3.8.3+ or 4.4.8+
 - Tailwind CSS 4.1
 - League CommonMark
 - GitHub Markdown Toolbar Element
@@ -203,6 +203,49 @@ The editor supports full GitHub Flavored Markdown including:
 Dark mode is fully supported and automatically follows your Tailwind CSS dark mode configuration.
 
 ## Customization
+
+### Styling
+
+Every part of the editor carries a `data-markdown-editor-*` attribute, so you can restyle it from your own CSS without publishing the views.
+
+| Attribute                        | Element                                                   |
+|----------------------------------|-----------------------------------------------------------|
+| `data-markdown-editor`           | Root of the component                                     |
+| `data-markdown-editor-frame`     | Box around the header, the textarea and the preview       |
+| `data-markdown-editor-header`    | Bar holding the tabs and the toolbar                      |
+| `data-markdown-editor-tabs`      | Group of the Write and Preview tabs                       |
+| `data-markdown-editor-tab`       | Each tab; the selected one also has `data-selected`       |
+| `data-markdown-editor-toolbar`   | Formatting toolbar                                        |
+| `data-markdown-editor-button`    | Each toolbar button, the file upload one included         |
+| `data-markdown-editor-separator` | Separators between the toolbar groups                     |
+| `data-markdown-editor-textarea`  | Textarea of the Write tab                                 |
+| `data-markdown-editor-preview`   | Panel of the Preview tab                                  |
+| `data-markdown-editor-footer`    | Line under the editor                                     |
+| `data-markdown-editor-help`      | Link to the Markdown syntax guide                         |
+| `data-markdown-editor-uploading` | Message shown while files upload                          |
+
+Write these rules outside any `@layer`, so they take precedence over the Tailwind utilities of the view. For example, square corners:
+
+```css
+[data-markdown-editor-frame],
+[data-markdown-editor-tab],
+[data-markdown-editor-button],
+[data-markdown-editor-help] {
+    border-radius: 0;
+}
+```
+
+### Colors
+
+The focus rings and the upload spinner use the `--color-accent` token, the one Flux uses. If your app uses Flux, the editor already follows your accent color. Otherwise, define it in your theme:
+
+```css
+@theme {
+    --color-accent: var(--color-emerald-600);
+}
+```
+
+Neutral colors come from the `zinc` palette. Redefine the `--color-zinc-*` variables in your theme to change them.
 
 ### Publishing Views
 
