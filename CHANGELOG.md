@@ -2,6 +2,34 @@
 
 All notable changes to `livewire-markdown-editor` will be documented in this file.
 
+## v1.5 - 2026-12-14
+
+### What's Changed
+
+#### Styling
+
+- Every part of the editor carries a `data-markdown-editor-*` attribute, so you can restyle it from your own CSS without publishing the views. The README lists them all, and the selected tab also has `data-selected`.
+- Focus rings and the upload spinner use the `--color-accent` token, the one Flux uses. Apps on Flux get their accent color; other apps get the text color until they define the token.
+
+```css
+[data-markdown-editor-frame],
+[data-markdown-editor-tab],
+[data-markdown-editor-button],
+[data-markdown-editor-help] {
+    border-radius: 0;
+}
+```
+#### Security
+
+- The minimum versions exclude every advisory published on Packagist: Laravel 12.77 or 13.46, Livewire 3.8.3 or 4.4.8, CommonMark 2.10.9 and Symfony Process 7.4.5 or 8.0.5.
+- Laravel 11 is no longer supported, because it does not receive security fixes. Composer keeps Laravel 11 apps on 1.4.
+
+#### Upgrade notes
+
+- If your app defines a `primary` palette without Flux, the focus ring now takes the text color. Define `--color-accent` in your theme to keep a brand color.
+
+**Full Changelog**: https://github.com/mckenziearts/livewire-markdown-editor/compare/v1.4...v1.5
+
 ## v1.4 - 2026-11-13
 
 ### What's Changed
@@ -83,16 +111,16 @@ If you do not use the attachment feature, disable it entirely via the `show-uplo
 
 ### What's Changed
 
-* chore(deps-dev): bump the php-dependencies group with 2 updates by @dependabot[bot] in https://github.com/mckenziearts/livewire-markdown-editor/pull/2
-* chore(deps-dev): bump the php-dependencies group with 2 updates by @dependabot[bot] in https://github.com/mckenziearts/livewire-markdown-editor/pull/4
-* chore(deps-dev): bump the php-dependencies group with 2 updates by @dependabot[bot] in https://github.com/mckenziearts/livewire-markdown-editor/pull/7
-* chore(deps): bump @github/text-expander-element from 2.9.2 to 2.9.4 in the js-dependencies group by @dependabot[bot] in https://github.com/mckenziearts/livewire-markdown-editor/pull/5
+* chore(deps-dev): bump the php-dependencies group with 2 updates by @dependabot\[bot\] in https://github.com/mckenziearts/livewire-markdown-editor/pull/2
+* chore(deps-dev): bump the php-dependencies group with 2 updates by @dependabot\[bot\] in https://github.com/mckenziearts/livewire-markdown-editor/pull/4
+* chore(deps-dev): bump the php-dependencies group with 2 updates by @dependabot\[bot\] in https://github.com/mckenziearts/livewire-markdown-editor/pull/7
+* chore(deps): bump @github/text-expander-element from 2.9.2 to 2.9.4 in the js-dependencies group by @dependabot\[bot\] in https://github.com/mckenziearts/livewire-markdown-editor/pull/5
 * feat: add support to Livewire 4.x and remove dependabot github actions by @mckenziearts in https://github.com/mckenziearts/livewire-markdown-editor/pull/9
 * chore: update tailwind classes by @mckenziearts in https://github.com/mckenziearts/livewire-markdown-editor/pull/10
 
 ### New Contributors
 
-* @dependabot[bot] made their first contribution in https://github.com/mckenziearts/livewire-markdown-editor/pull/2
+* @dependabot\[bot\] made their first contribution in https://github.com/mckenziearts/livewire-markdown-editor/pull/2
 
 **Full Changelog**: https://github.com/mckenziearts/livewire-markdown-editor/compare/v1.0.1...v1.1
 
