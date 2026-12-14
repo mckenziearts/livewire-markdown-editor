@@ -18,11 +18,12 @@
   "require": {
     "php": "^8.3",
     "codeat3/blade-phosphor-icons": "^2.4",
-    "illuminate/contracts": "^11.0|^12.0|^13.0",
-    "illuminate/support": "^11.0|^12.0|^13.0",
+    "illuminate/contracts": "^12.77|^13.46",
+    "illuminate/support": "^12.77|^13.46",
     "spatie/commonmark-shiki-highlighter": "^2.5",
-    "livewire/livewire": "^3.6|^4.0",
-    "league/commonmark": "^2.0"
+    "livewire/livewire": "^3.8.3|^4.4.8",
+    "league/commonmark": "^2.10.9",
+    "symfony/process": "^7.4.5|^8.0.5"
   },
   "require-dev": {
     "laravel/pint": "^1.25.0",
